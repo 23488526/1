@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearExam Audio | Official Website</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        /* 导航栏样式 */
+        header{
+            background: #0a1428;
+            padding: 15px 80px;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav-box{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo{
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav-list a{
+            color: #fff;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        .nav-list a:hover{
+            color: #ff3333;
+        }
+        /* 轮播横幅 */
+        .banner{
+            height: 420px;
+            background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), #222;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .banner h1{
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        .banner p{
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+        .banner-btn{
+            padding: 12px 30px;
+            background: #ff3333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        /* 通用容器 */
+        .container{
+            width: 85%;
+            margin: 60px auto;
+        }
+        .title{
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff3333;
+            display: inline-block;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* 核心优势板块 */
+        .advantage-wrap{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .adv-item{
+            border: 1px solid #eee;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 6px;
+        }
+        .adv-item h3{
+            margin: 15px 0;
+            color: #0a1428;
+        }
+        /* 页面区块通用 */
+        .section{
+            margin: 80px 0;
+        }
+        .content-row{
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        .content-text{
+            flex: 1;
+            line-height: 1.8;
+            font-size: 16px;
+            color: #333;
+        }
+        .content-img{
+            flex: 1;
+            height: 320px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+        /* 图片防拉伸样式 */
+        .content-img img{
+            width: 100%;
+            height: 90%;
+            object-fit: contain;
+            transform:scale(1.4)
+        }
+        /* 参数表格 */
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table td,table th{
+            border: 1px solid #ccc;
+            padding: 12px;
+        }
+        /* 团队、岗位卡片 */
+        .card-wrap{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 25px;
+        }
+        .card{
+            border: 1px solid #eee;
+            padding: 20px;
+            text-align: center;
+        }
+        /* 页脚 */
+        footer{
+            background: #0a1428;
+            color: #fff;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        /* 锚点区块隐藏切换，作业单页版本 */
+        .page-block{
+            display: none;
+        }
+        .page-block.active{
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav-box">
+            <div class="logo">ClearExam Audio</div>
+            <div class="nav-list">
+                <a href="#home" onclick="switchPage('home')">Home</a>
+                <a href="#rd" onclick="switchPage('rd')">R&D</a>
+                <a href="#product" onclick="switchPage('product')">Our Products</a>
+                <a href="#company" onclick="switchPage('company')">Company Profile</a>
+                <a href="#service" onclick="switchPage('service')">After-sale Service</a>
+                <a href="#news" onclick="switchPage('news')">News&Events</a>
+                <a href="#join" onclick="switchPage('join')">Join Us</a>
+                <a href="#team" onclick="switchPage('team')">Our Team</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 1.首页 Homepage -->
+        <div id="home" class="page-block active">
+            <div class="banner">
+                <h1>Designed for CET4 & CET6 Listening Exam</h1>
+                <p>C200 Series FM Headphone | 8 Years Exam Verification, Total Sales Over 8 Million Units</p>
+                <a href="#product" class="banner-btn">View Product Details</a>
+            </div>
+
+            <div class="section">
+                <h2 class="title">Core Product Advantages</h2>
+                <div class="advantage-wrap">
+                    <div class="adv-item">
+                        <h3>One-key CET Channel Control</h3>
+                        <p>Long press to save exam frequency, short press quick channel switch</p>
+                    </div>
+                    <div class="adv-item">
+                        <h3>DSP Digital Chip</h3>
+                        <p>Improve signal sensitivity, anti-interference for classroom exam</p>
+                    </div>
+                    <div class="adv-item">
+                        <h3>Dual Antenna Stable Reception</h3>
+                        <p>50~108MHz full FM band, stable audio output</p>
+                    </div>
+                    <div class="adv-item">
+                        <h3>Stainless Steel Headband</h3>
+                        <p>180° foldable, compression resistant, long service life</p>
+                    </div>
+                    <div class="adv-item">
+                        <h3>Mono & Stereo Switch</h3>
+                        <p>Match campus exam broadcast mode freely</p>
+                    </div>
+                    <div class="adv-item">
+                        <h3>3.5mm Audio Dual-use</h3>
+                        <p>Work as wired headphone when power runs out</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section content-row">
+                <div class="content-text">
+                    <h3>Brand Slogan</h3>
+                    <p>ClearExam Audio focuses on professional examination audio equipment for college students. We strictly test all products in real exam scenarios, focus on practicality and cost performance, and provide reliable listening equipment for CET, TEM and other English examinations.</p>
+                </div>
+                <!-- 插入主宣传海报 -->
+                <div class="content-img">
+                    <img src="images/main_poster.jpg" alt="C200四六级耳机整体宣传海报">
+                </div>
+            </div>
+
+            <!-- 新增折叠收纳图片板块，充分利用素材 -->
+            <div class="section content-row">
+                <div class="content-text">
+                    <h3>Portable Folding Design</h3>
+                    <p>The headset can be fully folded to palm size, lightweight and easy to carry to exams, effectively reducing head pressure for long-time wearing.</p>
+                </div>
+                <div class="content-img">
+                    <img src="images/fold_poster.jpg" alt="耳机折叠收纳手掌实拍图">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.研发中心 R&D -->
+        <div id="rd" class="page-block">
+            <h2 class="title">Research & Development Center</h2>
+            <div class="section content-row">
+                <div class="content-text">
+                    <h3>Development Philosophy</h3>
+                    <p>We take campus exam actual demands as the core research direction. Our R&D team has 8 years of continuous iteration of exam radio equipment, all functions are optimized for college classroom complex signal environment.</p>
+                </div>
+                <!-- 插入六大功能图标图 -->
+                <div class="content-img">
+                    <img src="images/feature_icon.jpg" alt="耳机六大核心功能图标展示">
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Core R&D Achievements</h3>
+                <ul class="content-text" style="margin-top:15px; padding-left:20px;">
+                    <li>Digital DSP signal processing technology: Optimize signal-to-noise ratio, effectively shield mobile phone and classroom electronic interference</li>
+                    <li>Dual built-in antenna structural design: Expand FM receiving range, ensure stable frequency locking</li>
+                    <li>Ergonomic lightweight structure: 135g whole machine weight + hollow headband, reduce head compression</li>
+                    <li>Exclusive CET memory button program: Simplify exam operation steps to avoid misoperation</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>C200 Series Iteration History</h3>
+                <p class="content-text">From the first generation basic FM headset to the current C200 upgraded version, we continuously optimize chip performance, structural durability and operation logic according to tens of thousands of student feedback, and complete real scene inspection in major universities nationwide.</p>
+            </div>
+        </div>
+
+        <!-- 3.产品展示 Our Products -->
+        <div id="product" class="page-block">
+            <h2 class="title">Our Core Product: C200 CET Exam Headphone</h2>
+            <div class="section content-row">
+                <!-- 插入书本场景实物实拍图 -->
+                <div class="content-img">
+                    <img src="images/headset_real.jpg" alt="C200红黑耳机实景实拍图">
+                </div>
+                <div class="content-text">
+                    <h3>Product Basic Parameters</h3>
+                    <table>
+                        <tr>
+                            <th>Item</th>
+                            <th>Specification</th>
+                        </tr>
+                        <tr>
+                            <td>Model</td>
+                            <td>C200 Series</td>
+                        </tr>
+                        <tr>
+                            <td>FM Frequency Range</td>
+                            <td>50~108MHz</td>
+                        </tr>
+                        <tr>
+                            <td>Power Supply</td>
+                            <td>2 AAA Batteries</td>
+                        </tr>
+                        <tr>
+                            <td>Speaker Parameter</td>
+                            <td>Φ30MM, 30Ω, 250MW</td>
+                        </tr>
+                        <tr>
+                            <td>Net Weight</td>
+                            <td>135g</td>
+                        </tr>
+                        <tr>
+                            <td>Color</td>
+                            <td>Black & Red</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Detailed Functional Features</h3>
+                <div class="content-text">
+                    <p>✅ <strong>Exam Exclusive Operation</strong>: Long press the CET button to store campus exam frequency; short press to quickly switch the preset channel, which greatly saves preparation time before exam.</p>
+                    <p>✅ <strong>Clear Stable Sound Quality</strong>: Upgraded DSP chip matched with dual antenna greatly improves receiving sensitivity, ensures clear listening effect in crowded classroom.</p>
+                    <p>✅ <strong>Durable Body Structure</strong>: Stainless steel headband can be flattened 180°, not easy to deform or crack in low temperature environment; foldable design is portable for storage.</p>
+                    <p>✅ <strong>Dual-scene Usage</strong>: Equipped with 3.5mm audio jack, the headset can be used as a wired headphone for mobile phones and computers when power is exhausted.</p>
+                    <p>✅ <strong>Blind Operation Design</strong>: Icon physical buttons, no need to check manual during intense exam.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4.公司概况 Company Profile -->
+        <div id="company" class="page-block">
+            <h2 class="title">Company Profile</h2>
+            <div class="section">
+                <h3>About ClearExam Audio</h3>
+                <p class="content-text">Founded in 2018, ClearExam Audio is a professional manufacturer focusing on student examination audio equipment. Our core product C200 series listening headset has accumulated total sales of 8 million units, serving college students across the country. We integrate independent R&D, production and sales, and focus on creating high cost-performance exam supplies.</p>
+            </div>
+
+            <div class="section content-row">
+                <div class="content-text">
+                    <h3>Corporate Culture</h3>
+                    <p><strong>Mission</strong>: Provide stable, affordable listening equipment for every student taking English exams</p>
+                    <p><strong>Vision</strong>: Become the most recognized exam audio brand for university students in China</p>
+                    <p><strong>Core Value</strong>: Practicality, stability, cost performance</p>
+                </div>
+                <!-- 插入四六级考试介绍海报 -->
+                <div class="content-img">
+                    <img src="images/cet_intro.jpg" alt="四六级考试专用耳机设计说明海报">
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Enterprise Scale & Quality Control</h3>
+                <p class="content-text">We have standardized production workshop and complete product quality inspection system. Every batch of headsets will pass frequency stability test, structural compression test and long-time playback test before leaving factory to meet strict exam use standards.</p>
+            </div>
+        </div>
+
+        <!-- 5.售后服务 After-sale Service -->
+        <div id="service" class="page-block">
+            <h2 class="title">After-sale Service</h2>
+            <div class="section">
+                <h3>Official Warranty Policy</h3>
+                <ul class="content-text" style="padding-left:20px;">
+                    <li>12-month full machine free warranty for original factory quality problems</li>
+                    <li>Free operation guidance and frequency debugging consultation permanently</li>
+                    <li>Damaged accessories can be purchased at preferential official price</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>Common FAQ</h3>
+                <div class="content-text">
+                    <p><strong>Q1: How to save the CET exam radio frequency?</strong></p>
+                    <p>A1: Adjust the headset to your school dedicated FM channel, long press the CET button until the number flashes to complete storage.</p>
+
+                    <p><strong>Q2: Weak signal during listening exam?</strong></p>
+                    <p>A2: Stretch the built-in antenna, keep away from mobile phones, smart watches and other electronic devices to reduce signal interference.</p>
+
+                    <p><strong>Q3: The headset cannot work after power failure?</strong></p>
+                    <p>A3: Replace new AAA batteries, or use 3.5mm audio cable to connect equipment for wired use.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Service Contact Channel</h3>
+                <p class="content-text">Official Service Email: service@clearexam-audio.com</p>
+                <p class="content-text">Campus Service Outlets: Major university cities across China</p>
+            </div>
+        </div>
+
+        <!-- 6.新闻活动 News&Events -->
+        <div id="news" class="page-block">
+            <h2 class="title">News & Events</h2>
+            <div class="section">
+                <div class="content-text">
+                    <h4>News 1 | C200 New Version Performance Optimization Released</h4>
+                    <p>2026.05: Our R&D team completes the fine upgrade of DSP chip, further improving anti-interference ability in dense classroom environment.</p>
+                    <hr style="margin:15px 0;">
+
+                    <h4>News 2 | Campus Public Welfare Exam Equipment Donation</h4>
+                    <p>2026.04: ClearExam Audio donates hundreds of C200 headsets to colleges for poor students to prepare for CET exams.</p>
+                    <hr style="margin:15px 0;">
+
+                    <h4>News 3 | Annual Sales Data Announcement</h4>
+                    <p>2026.01: The cumulative sales volume of C200 series breaks 8 million units, maintaining leading position in the domestic exam headset market.</p>
+                    <hr style="margin:15px 0;">
+
+                    <h4>News 4 | FM Receiving Technology Patent Application</h4>
+                    <p>2025.11: Our dual antenna receiving structure successfully applies for national utility model patent.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7.招贤纳士 Join Us -->
+        <div id="join" class="page-block">
+            <h2 class="title">Join Our Team</h2>
+            <div class="card-wrap">
+                <div class="card">
+                    <h3>Hardware R&D Engineer</h3>
+                    <p>Responsible for DSP chip debugging and radio structural design</p>
+                    <p><small>Requirements: Electronic related major, familiar with FM circuit design</small></p>
+                </div>
+                <div class="card">
+                    <h3>Product Specialist</h3>
+                    <p>Product iteration planning and user demand research</p>
+                    <p><small>Requirements: Understand student exam market, have copywriting ability</small></p>
+                </div>
+                <div class="card">
+                    <h3>After-sale Service Staff</h3>
+                    <p>User consultation, after-sale problem handling</p>
+                    <p><small>Requirements: Patient, familiar with product operation principle</small></p>
+                </div>
+                <div class="card">
+                    <h3>Marketing Operator</h3>
+                    <p>Campus brand promotion and product sales planning</p>
+                    <p><small>Requirements: Rich campus activity planning experience</small></p>
+                </div>
+            </div>
+
+            <div class="section content-text" style="margin-top:40px;text-align:center;">
+                <h3>Resume Delivery</h3>
+                <p>Mail: hr@clearexam-audio.com | We provide social insurance, performance bonus and holiday benefits</p>
+            </div>
+        </div>
+
+     <!-- 8.团队介绍 Our Team（小组作业分工） -->
+        <div id="team" class="page-block">
+            <h2 class="title">Our Project Team</h2>
+            <p class="content-text" style="text-align:center;margin-bottom:30px;">This official website is completed by group members, detailed work division as follows:</p>
+            <div class="card-wrap">
+                <div class="card">
+                    <h4>赵锦豪</h4>
+                    <p>Homepage Overall Layout & Banner Design</p>
+                </div>
+                <div class="card">
+                    <h4>张麟子</h4>
+                    <p>R&D Page + Company Profile Compilation</p>
+                </div>
+                <div class="card">
+                    <h4>蒋天乐</h4>
+                    <p>Core Product Display Page Production</p>
+                </div>
+                <div class="card">
+                    <h4>黄英强</h4>
+                    <p>After-sale Service & News Events Page</p>
+                </div>
+                <div class="card">
+                    <h4>李京</h4>
+                    <p>Join Us Recruitment Page & Final Code Revision</p>
+                </div>
+                <div class="card">
+                    <h4>曹梦熊</h4>
+                    <p>Team Introduction & Report Document Arrangement</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 ClearExam Audio All Rights Reserved | Official Enterprise Website</p>
+    </footer>
+
+    <!-- 页面切换JS脚本 -->
+    <script>
+        function switchPage(pageId){
+            // 隐藏所有板块
+            let allBlock = document.querySelectorAll('.page-block');
+            allBlock.forEach(item=>{
+                item.classList.remove('active');
+            })
+            // 展示选中板块
+            document.getElementById(pageId).classList.add('active');
+            // 回到页面顶部
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
